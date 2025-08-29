@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Contratos Comerciais</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #f0f2f5; color: #333; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        
+        /* --- Alterações no CSS --- */
+        .header { 
+            width: 100%; 
+            text-align: center; 
+            margin-bottom: 20px; 
+            position: relative; /* Necessário para posicionar o subtítulo */
+        }
+        .header h1 { font-size: 2em; color: #1c1e21; }
+        .form-code { /* Novo estilo para o subtítulo */
+            position: absolute;
+            top: 5px;
+            right: 0;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #6c757d;
+        }
+        /* --- Fim das alterações no CSS --- */
+
+        .form-container { background-color: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); width: 100%; max-width: 800px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #4b4f56; }
+        input[type="text"], input[type="date"], input[type="number"], textarea, select, input[type="file"] { width: 100%; padding: 12px 15px; border: 1px solid #ccd0d5; border-radius: 6px; font-size: 16px; transition: border-color 0.2s, box-shadow 0.2s; }
+        input:focus, textarea:focus, select:focus { outline: none; border-color: #007bff; box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25); }
+        textarea { resize: vertical; height: 120px; }
+        .installment-group { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 10px; }
+        .input-wrapper { flex-grow: 1; }
+        .action-button { background-color: #28a745; color: white; border: none; border-radius: 6px; width: 45px; height: 45px; font-size: 24px; font-weight: bold; cursor: pointer; line-height: 45px; text-align: center; transition: background-color 0.2s; flex-shrink: 0; }
+        .action-button.remove-btn { background-color: #dc3545; }
+        .action-button:hover { opacity: 0.9; }
+        .footer-buttons { display: flex; justify-content: flex-end; gap: 15px; margin-top: 30px; border-top: 1px solid #e0e0e0; padding-top: 20px; }
+        .btn { padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; transition: background-color 0.2s, transform 0.1s; }
+        .btn:active { transform: scale(0.98); }
+        .btn-primary { background-color: #007bff; color: white; }
+        .btn-primary:hover { background-color: #0056b3; }
+        .btn-primary:disabled { background-color: #a0cfff; cursor: not-allowed; }
+        .btn-secondary { background-color: #6c757d; color: white; }
+        .btn-secondary:hover { background-color: #5a6268; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>Cadastro de Contrato Comercial</h1>
+        <h2 class="form-code">FIN-FOR-001</h2>
+    </header>
+
+    <main class="form-container">
+        <form id="contratoForm">
+            <div class="form-group">
+                <label for="unidade">Unidade</label>
+                <select id="unidade" name="unidade" required>
+                    <option value="" disabled selected>Selecione uma unidade</option>
+                    <option value="TBL">TBL</option><option value="TPA">TPA</option><option value="TBE">TBE</option><option value="MCD">MCD</option><option value="TCG">TCG</option><option value="TSJ">TSJ</option><option value="API">API</option><option value="TPH">TPH</option><option value="ABC">ABC</option><option value="TCV">TCV</option><option value="TCA">TCA</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="descricaoContrato">Descrição do Contrato</label>
+                <textarea id="descricaoContrato" name="descricaoContrato" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="tipoContrato">Tipo de Contrato</label>
+                <select id="tipoContrato" name="tipoContrato" required>
+                    <option value="" disabled selected>Selecione um tipo</option>
+                    <option value="Preco de Custo">Preço de Custo</option><option value="Preco de Venda">Preço de Venda</option><option value="Sell-in">Sell-in</option><option value="Campanhas de Aniversario">Campanhas de Aniversário</option><option value="Inauguracoes">Inaugurações</option><option value="Ponto Extra">Ponto Extra</option><option value="Espaco de CheckOut">Espaço de CheckOut</option><option value="Brindes">Brindes</option><option value="Merchandising">Merchandising</option><option value="Cadastro de produtos">Cadastro de produtos</option><option value="PEX">PEX</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="valorTotal">Valor Total do Contrato</label>
+                <input type="number" id="valorTotal" name="valorTotal" placeholder="R$ 0,00" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label>Parcelas de Pagamento</label>
+                <div id="installments-container">
+                    <div class="installment-group">
+                        <div class="input-wrapper">
+                            <label for="data_pagamento_1">Data</label>
+                            <input type="date" id="data_pagamento_1" name="data_pagamento" required>
+                        </div>
+                        <div class="input-wrapper">
+                            <label for="valor_parcela_1">Valor da Parcela</label>
+                            <input type="number" id="valor_parcela_1" name="valor_parcela" placeholder="R$ 0,00" step="0.01" required>
+                        </div>
+                        <button type="button" class="action-button" onclick="addInstallment()">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="nomeFantasia">Nome Fantasia do Cliente</label>
+                <input type="text" id="nomeFantasia" name="nomeFantasia" required>
+            </div>
+
+            <div class="form-group">
+                <label for="cnpj">CNPJ do Cliente</label>
+                <input type="text" id="cnpj" name="cnpj" placeholder="00.000.000/0000-00" required>
+            </div>
+
+            <div class="form-group">
+                <label for="supervisor">Supervisor</label>
+                <input type="text" id="supervisor" name="supervisor" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="contratoAnexo">Anexar Contrato (Imagem ou PDF)</label>
+                <input type="file" id="contratoAnexo" name="contratoAnexo" accept=".jpg, .jpeg, .png, .pdf">
+            </div>
+
+            <div class="footer-buttons">
+                <input type="reset" class="btn btn-secondary" value="Refazer">
+                <button type="submit" id="submitButton" class="btn btn-primary">Enviar Cadastro</button>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        function addInstallment() {
+            const container = document.getElementById('installments-container');
+            const newGroup = document.createElement('div');
+            newGroup.className = 'installment-group';
+            newGroup.innerHTML = `
+                <div class="input-wrapper"><input type="date" name="data_pagamento" required></div>
+                <div class="input-wrapper"><input type="number" name="valor_parcela" placeholder="R$ 0,00" step="0.01" required></div>
+                <button type="button" class="action-button remove-btn" onclick="this.parentElement.remove()">-</button>
+            `;
+            container.appendChild(newGroup);
+        }
+
+        const form = document.getElementById('contratoForm');
+        const submitButton = document.getElementById('submitButton');
+        
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            // 1. COLE A URL DO SEU FLUXO DO POWER AUTOMATE AQUI
+            const powerAutomateUrl = "https://defaultaf73075ee5864d09b8b3d44b758089.52.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/9e57ab46598943d582c877c79c375220/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=FlFoFbsQbEBl2G0kCWApfSMEjtk-4awM8SLVwAhwUoY";
+
+            if (!powerAutomateUrl.startsWith("https://")) {
+                alert("ERRO: A URL do Power Automate não foi configurada no código HTML.");
+                return;
+            }
+
+            submitButton.disabled = true;
+            submitButton.textContent = 'Enviando...';
+
+            try {
+                // Coleta de dados
+                const payload = {
+                    unidade: form.unidade.value,
+                    descricaoContrato: form.descricaoContrato.value,
+                    tipoContrato: form.tipoContrato.value,
+                    valorTotal: parseFloat(form.valorTotal.value),
+                    nomeFantasia: form.nomeFantasia.value,
+                    cnpj: form.cnpj.value,
+                    supervisor: form.supervisor.value,
+                    parcelas: [],
+                    anexo: null
+                };
+
+                // Coleta de parcelas
+                const datas = document.querySelectorAll('input[name="data_pagamento"]');
+                const valores = document.querySelectorAll('input[name="valor_parcela"]');
+                for (let i = 0; i < datas.length; i++) {
+                    payload.parcelas.push({
+                        data: datas[i].value,
+                        valor: parseFloat(valores[i].value)
+                    });
+                }
+
+                // Processamento do anexo
+                const anexoInput = form.contratoAnexo;
+                if (anexoInput.files.length > 0) {
+                    const file = anexoInput.files[0];
+                    const base64String = await toBase64(file);
+                    payload.anexo = {
+                        fileName: file.name,
+                        fileContent: base64String
+                    };
+                }
+                
+                // Envio para o Power Automate
+                const response = await fetch(powerAutomateUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    alert('Contrato cadastrado com sucesso!');
+                    form.reset();
+                } else {
+                    throw new Error(`Erro do servidor: ${response.statusText}`);
+                }
+
+            } catch (error) {
+                console.error('Erro ao enviar formulário:', error);
+                alert('Falha ao enviar o cadastro. Verifique o console para mais detalhes (F12).');
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Enviar Cadastro';
+            }
+        });
+
+        // Função auxiliar para converter arquivo para base64
+        const toBase64 = file => new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => resolve(reader.result.split(',')[1]); // Pega apenas a string base64
+            reader.onerror = error => reject(error);
+        });
+    </script>
+</body>
+</html>
